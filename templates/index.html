@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JanSahay - Government Service Navigator</title>
+    <!-- Government Web Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons (UX4G fallback) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="gov-header">
+        <div class="brand">
+            <i class="fas fa-university emblem-placeholder"></i>
+            <div class="brand-text">
+                <h1>JanSahay</h1>
+                <p>AI-Powered Government Service Navigator (Prototype)</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Sidebar containing user and tracker -->
+        <div class="sidebar">
+            <!-- User Profile Section -->
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-user-circle"></i> User Profile</h2>
+
+                <div class="tabs">
+                    <button class="tab-btn active" id="nlp-tab-btn">Natural Language</button>
+                    <button class="tab-btn" id="form-tab-btn">Structured Form</button>
+                </div>
+
+                <div id="nlp-tab" class="tab-content active">
+                    <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:10px;">
+                        Describe yourself naturally. E.g., "I am a 45 year old wheat farmer from Karnataka earning 1.8
+                        lakh annually."
+                    </p>
+                    <div class="form-group">
+                        <textarea id="nlp-input" rows="4" placeholder="Enter your details here..."></textarea>
+                    </div>
+                </div>
+
+                <div id="form-tab" class="tab-content">
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="number" id="age" placeholder="e.g. 45">
+                    </div>
+                    <div class="form-group">
+                        <label>State</label>
+                        <select id="state">
+                            <option value="">Select State</option>
+                            <option value="Andhra Pradesh">Andhra Pradesh</option>
+                            <option value="Karnataka">Karnataka</option>
+                            <option value="Maharashtra">Maharashtra</option>
+                            <option value="Punjab">Punjab</option>
+                            <option value="Uttar Pradesh">Uttar Pradesh</option>
+                            <option value="All">Other Application Region</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Annual Income (₹)</label>
+                        <input type="number" id="income" placeholder="e.g. 180000">
+                    </div>
+                    <div class="form-group">
+                        <label>Primary Crop</label>
+                        <input type="text" id="crop" placeholder="e.g. Wheat">
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="land_owner" value="true">
+                        <label style="margin:0;">I own agricultural land</label>
+                    </div>
+                </div>
+
+                <button id="find-schemes-btn" class="btn btn-primary btn-block">Find Eligible Schemes</button>
+
+                <!-- Mandi API Data integration -->
+                <div id="mandi-widget" class="api-widget">
+                    <div class="api-title"><i class="fas fa-chart-line"></i> Market Intelligence</div>
+                    <div id="mandi-text" class="api-text"></div>
+                </div>
+            </div>
+
+            <!-- Application Track Section -->
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-search"></i> Track Application</h2>
+                <div class="form-group">
+                    <label>Application ID</label>
+                    <input type="text" id="tracking-id" placeholder="e.g. JS-2024-ABC">
+                </div>
+                <button id="check-status-btn" class="btn btn-secondary btn-block">Check Status</button>
+                <div id="track-result" class="track-box"></div>
+            </div>
+        </div>
+
+        <!-- Main Content (Schemes) -->
+        <div class="main-content">
+            <div id="results-section" style="display:none;">
+                <h2
+                    style="margin-bottom: 20px; color: var(--primary-blue); border-bottom: 2px solid var(--border-color); padding-bottom: 10px;">
+                    <i class="fas fa-list-alt"></i> Eligible Schemes
+                </h2>
+                <div id="schemes-container">
+                    <!-- Cards will be injected here via JS -->
+                </div>
+
+                <h2 id="ineligible-header"
+                    style="display:none; margin-top: 40px; margin-bottom: 20px; color: var(--danger); border-bottom: 2px solid var(--border-color); padding-bottom: 10px;">
+                    <i class="fas fa-times-circle"></i> Ineligible Schemes
+                </h2>
+                <div id="ineligible-schemes-container">
+                    <!-- Cards will be injected here via JS -->
+                </div>
+            </div>
+
+            <div id="placeholder-section"
+                style="padding: 40px; text-align: center; color: var(--text-muted); background: var(--white); border-radius: 8px; border: 1px dashed var(--border-color);">
+                <i class="fas fa-id-card" style="font-size: 3rem; margin-bottom: 15px; color: #ccc;"></i>
+                <p>Please complete your profile configuration on the left to discover eligible government schemes.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Modal -->
+    <div id="apply-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-scheme-title" style="color:var(--primary-blue);">Scheme Name</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+
+            <div class="modal-body" id="modal-application-view">
+                <div style="background:var(--bg-light); padding:15px; border-radius:4px; margin-bottom:20px;">
+                    <strong><i class="fas fa-info-circle"></i> Guided Application Process</strong><br>
+                    <span style="font-size:0.9rem; color:var(--text-muted);">Please review the steps and click final
+                        submit. Official Processing Portal: <a href="#" id="modal-portal-link" target="_blank"
+                            style="color:var(--primary-blue);"></a></span>
+                </div>
+
+                <h4>Application Steps</h4>
+                <ul class="steps-list" id="modal-steps">
+                    <!-- Steps injected via JS -->
+                </ul>
+                <hr style="border:0; border-top:1px solid var(--border-color); margin: 20px 0;">
+                <button id="modal-submit-btn" class="btn btn-success btn-block"
+                    style="font-size:1.1rem; padding:12px;">Simulate Application Submission</button>
+            </div>
+
+            <!-- Success View inside Modal -->
+            <div class="modal-body" id="modal-success-view"
+                style="display:none; text-align:center; padding: 40px 20px;">
+                <i class="fas fa-check-circle" style="font-size:4rem; color:var(--success); margin-bottom:20px;"></i>
+                <h3 style="color:var(--success);">Application Submitted Successfully</h3>
+                <p style="margin: 15px 0; font-size:1.1rem;">Your Reference ID:
+                    <strong id="success-app-id"
+                        style="font-size:1.3rem; color:var(--primary-blue); display:block; margin-top:10px; background:var(--bg-light); padding:10px; border-radius:4px; border:1px solid var(--border-color);"></strong>
+                </p>
+                <p style="color:var(--text-muted); font-size:0.9rem;">You can use this ID to track your application
+                    status from the dashboard.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        // Adjust layout placeholder logic
+        document.getElementById('find-schemes-btn').addEventListener('click', () => {
+            document.getElementById('placeholder-section').style.display = 'none';
+        });
+    </script>
+</body>
+
+</html>

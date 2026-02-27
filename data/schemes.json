@@ -1,0 +1,168 @@
+[
+  {
+    "id": "SCH-001",
+    "name": "PM-Kisan Samman Nidhi",
+    "description": "Income support scheme of ₹6,000 per year in three equal installments to all land-holding farmer families.",
+    "income_limit": 500000,
+    "applicable_states": ["All"],
+    "crop_applicability": ["All"],
+    "required_documents": [
+      "Aadhaar Card",
+      "Land Ownership Documents",
+      "Bank Account Details"
+    ],
+    "benefits": "₹6,000 per year financial assistance.",
+    "official_portal_link": "https://pmkisan.gov.in/",
+    "application_steps": [
+      "Visit pmkisan.gov.in",
+      "Click on 'New Farmer Registration'",
+      "Enter Aadhaar details",
+      "Fill the registration form",
+      "Submit land details and save"
+    ],
+    "estimated_processing_time": "30 Days",
+    "land_owner_required": true
+  },
+  {
+    "id": "SCH-002",
+    "name": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+    "description": "Comprehensive crop insurance scheme protecting against natural calamities, pests, and diseases.",
+    "income_limit": null,
+    "applicable_states": ["All"],
+    "crop_applicability": ["Kharif", "Rabi", "Wheat", "Rice"],
+    "required_documents": [
+      "Aadhaar Card",
+      "Bank Passbook",
+      "Land Records",
+      "Sowing Certificate"
+    ],
+    "benefits": "Financial support to farmers suffering crop loss/damage.",
+    "official_portal_link": "https://pmfby.gov.in/",
+    "application_steps": [
+      "Register on PMFBY portal",
+      "Login using mobile number",
+      "Fill crop details and land area",
+      "Upload required documents",
+      "Pay premium and submit"
+    ],
+    "estimated_processing_time": "15 Days",
+    "land_owner_required": false
+  },
+  {
+    "id": "SCH-003",
+    "name": "Kisan Credit Card (KCC)",
+    "description": "Meets the short term credit requirements of the farmers for cultivation of crops, post-harvest expenses.",
+    "income_limit": null,
+    "applicable_states": ["All"],
+    "crop_applicability": ["All"],
+    "required_documents": [
+      "Identity Proof (Aadhaar/Voter ID)",
+      "Address Proof",
+      "Land Records",
+      "Passport Size Photo"
+    ],
+    "benefits": "Short term credit for crops & term loans.",
+    "official_portal_link": "https://sbi.co.in/web/agri-rural/agriculture-banking/crop-loan/kisan-credit-card",
+    "application_steps": [
+      "Download KCC form from bank website",
+      "Fill details",
+      "Attach required documents",
+      "Submit to branch manager"
+    ],
+    "estimated_processing_time": "14 Days",
+    "land_owner_required": true
+  },
+  {
+    "id": "SCH-004",
+    "name": "Agriculture Infrastructure Fund",
+    "description": "Medium/long term debt financing facility for investment in viable projects for post-harvest management Infrastructure.",
+    "income_limit": null,
+    "applicable_states": ["All"],
+    "crop_applicability": ["All"],
+    "required_documents": [
+      "Aadhaar Card",
+      "DPR (Detailed Project Report)",
+      "Bank Account Details"
+    ],
+    "benefits": "3% interest subvention and credit guarantee.",
+    "official_portal_link": "https://agriinfra.dac.gov.in/",
+    "application_steps": [
+      "Register as a beneficiary",
+      "Create DPR",
+      "Apply for loan through portal",
+      "Bank processes loan application"
+    ],
+    "estimated_processing_time": "45 Days",
+    "land_owner_required": true
+  },
+  {
+    "id": "SCH-005",
+    "name": "Paramparagat Krishi Vikas Yojana (PKVY)",
+    "description": "Promotes organic farming through cluster approach and provides financial assistance for organic certification.",
+    "income_limit": null,
+    "applicable_states": ["All"],
+    "crop_applicability": ["Organic Crops"],
+    "required_documents": [
+      "Aadhaar Card",
+      "Land Details",
+      "Group/Cluster Formation Certificate"
+    ],
+    "benefits": "Financial assistance of ₹50,000 per hectare for 3 years.",
+    "official_portal_link": "https://pgsindia-ncof.gov.in/pkvy/",
+    "application_steps": [
+      "Form a cluster of 20 hectares",
+      "Register on PGS India portal",
+      "Apply for PKVY scheme at block office",
+      "Submit land and cluster details"
+    ],
+    "estimated_processing_time": "60 Days",
+    "land_owner_required": true
+  },
+  {
+    "id": "SCH-006",
+    "name": "Karnataka Raitha Siri Scheme",
+    "description": "Promotes millet farming in Karnataka by providing financial assistance to millet growers.",
+    "income_limit": 200000,
+    "applicable_states": ["Karnataka"],
+    "crop_applicability": ["Millets"],
+    "required_documents": [
+      "Aadhaar Card",
+      "RTC (Land Record)",
+      "Bank Passbook"
+    ],
+    "benefits": "₹10,000 per hectare cash incentive.",
+    "official_portal_link": "https://raitamitra.karnataka.gov.in/",
+    "application_steps": [
+      "Visit Raitha Mitra portal",
+      "Register an account",
+      "Fill application form",
+      "Upload RTC and Aadhaar",
+      "Submit application"
+    ],
+    "estimated_processing_time": "30 Days",
+    "land_owner_required": true
+  },
+  {
+    "id": "SCH-007",
+    "name": "National Mission on Edible Oils - Oil Palm (NMEO-OP)",
+    "description": "Boosts domestic production of edible oils (especially oil palm) and reduces import dependence.",
+    "income_limit": null,
+    "applicable_states": ["Andhra Pradesh", "Telangana", "Karnataka"],
+    "crop_applicability": ["Oil Palm"],
+    "required_documents": [
+      "Aadhaar Card",
+      "Land Ownership Details",
+      "Soil Test Report"
+    ],
+    "benefits": "Financial assistance for planting material, maintenance, and intercropping.",
+    "official_portal_link": "https://nmeo.gov.in/",
+    "application_steps": [
+      "Contact block agriculture officer",
+      "Submit soil test report",
+      "Apply for planting material subsidy",
+      "Submit land documents"
+    ],
+    "estimated_processing_time": "45 Days",
+    "land_owner_required": true
+  }
+]
